@@ -1,0 +1,13 @@
+site_effects,sites,conformal,normal_theory,width_conformal,width_normal
+normal,10,0.912,0.899,3.88,3.67
+normal,20,0.898,0.89,3.58,3.49
+normal,40,0.905,0.9,3.43,3.39
+"heavy tails (t, 3 df)",10,0.904,0.882,3.36,2.97
+"heavy tails (t, 3 df)",20,0.904,0.903,3.05,2.94
+"heavy tails (t, 3 df)",40,0.908,0.916,2.89,2.94
+skewed (lognormal),10,0.903,0.896,3.06,2.46
+skewed (lognormal),20,0.894,0.91,2.37,2.56
+skewed (lognormal),40,0.911,0.935,2.08,2.76
+two kinds of sites,10,0.91,0.888,5.43,3.89
+two kinds of sites,20,0.907,0.891,5.06,3.59
+two kinds of sites,40,0.908,0.889,4.87,3.46

@@ -1,0 +1,7 @@
+sites,pooled,by_site
+3,0.773,no finite interval
+5,0.816,no finite interval
+10,0.859,no finite interval
+19,0.879,0.967
+40,0.894,0.938
+80,0.887,0.91

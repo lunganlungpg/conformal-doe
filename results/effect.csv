@@ -1,0 +1,7 @@
+errors,blocks,sign_flip,t_interval,width_sign_flip,width_t
+normal,6,0.967,0.951,2.47,1.96
+normal,12,0.946,0.946,1.23,1.22
+"heavy tails (t, 2 df)",6,0.966,0.961,3.95,3.05
+"heavy tails (t, 2 df)",12,0.949,0.963,2.1,2.15
+one wild block in ten,6,0.97,0.967,3.28,2.56
+one wild block in ten,12,0.952,0.976,2.39,2.56
