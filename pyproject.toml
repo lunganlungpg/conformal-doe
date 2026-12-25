@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "conformal-doe"
+version = "0.1.0"
+description = "Distribution-free intervals for designed experiments"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Lunganlung P. G." }]
+license = "MIT"
+keywords = ["conformal prediction", "experimental design", "randomization test", "multi-environment trials", "split-plot"]
+dependencies = ["numpy>=2.0"]
+
+[project.optional-dependencies]
+examples = ["scipy>=1.14"]
+dev = ["pytest>=8", "ruff==0.17.8", "matplotlib>=3.9", "scipy>=1.14"]
+
+[project.urls]
+Homepage = "https://lunganlungpg.github.io/conformal-doe/"
+Source = "https://github.com/lunganlungpg/conformal-doe"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["results", "*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "NPY"]
+ignore = ["B905", "E501", "E741"]
