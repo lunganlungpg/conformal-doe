@@ -118,3 +118,37 @@ def test_spatial_interval(rng):
     hits = [y[i] in C.spatial_interval(np.delete(xy, i, 0), np.delete(y, i), xy[i], 0.2, 4.0, rng)
             for i in range(80)]  # fmt: skip
     assert np.mean(hits) > 0.65
+
+
+def test_a_missing_block_is_left_out(rng):
+    D = rng.normal(0.4, 1, 9)
+    gap = np.insert(D, 4, np.nan)
+    assert C.sign_flip_test(gap) == C.sign_flip_test(D) > 0
+    assert C.effect_interval(gap) == C.effect_interval(D)
+    assert C.sign_flip_test([np.nan]) == 1
+
+
+def test_missing_plots_in_blocks_and_fields(rng):
+    groups = [rng.normal(size=4) for _ in range(25)]
+    gaps = [np.append(g, np.nan) for g in groups] + [np.array([np.nan, np.nan])]
+    assert C.new_plot(gaps) == C.new_plot(groups)
+    xy, y = np.argwhere(np.ones((7, 7))), rng.normal(size=49)
+    y[[3, 20]] = np.nan
+    assert np.isfinite(C.spatial_interval(xy, y, [7, 7], rng=rng).width)
+    with pytest.raises(ValueError, match="missing"):
+        C.conformal_quantile([1, np.nan, 2], 0.5)
+
+
+def test_many_blocks_use_random_sign_changes():
+    rng = np.random.default_rng(3)
+    D = rng.normal(size=18)
+    p = C.sign_flip_test(D)
+    assert C.sign_flip_test(D, exact_up_to=5, rng=rng) == pytest.approx(p, abs=0.02)
+    assert C.sign_flip_test(rng.normal(3, 1, 60), rng=rng) == pytest.approx(1e-4)
+
+
+@pytest.mark.parametrize("alpha", [0, 1, 5, 95])
+def test_alpha_is_a_probability(alpha):
+    for f in (C.new_block, C.effect_interval):
+        with pytest.raises(ValueError, match="alpha"):
+            f(np.arange(30.0), alpha)

@@ -30,9 +30,11 @@ def spatial_interval(
     most. Plots of a field are not exchangeable. The guarantee is therefore weaker:
     coverage >= 1 - alpha - sum_i w_i TV_i, where TV_i measures how much the joint
     distribution changes when plot i and the target trade places (Barber et al. 2023).
+    Plots without a yield (NaN) are left out.
     """
     rng = np.random.default_rng() if rng is None else rng
     xy, y, target = np.asarray(xy, float), np.asarray(y, float), np.asarray(target, float)
+    xy, y = xy[np.isfinite(y)], y[np.isfinite(y)]
     order = rng.permutation(len(y))
     a, b = order[: len(y) // 2], order[len(y) // 2 :]
     fit = smooth(xy[a], y[a], np.vstack([xy[b], target[None]]), **kw)
