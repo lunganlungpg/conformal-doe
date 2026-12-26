@@ -70,15 +70,25 @@ def new_block(D, alpha: float = 0.1) -> Interval:
     return Interval(float(low), float(high), 1 - alpha)
 
 
+def _measured(groups) -> list[np.ndarray]:
+    """The plots that have a value; blocks without any are left out."""
+    kept = [g[np.isfinite(g)] for g in (np.ravel(np.asarray(g, float)) for g in groups)]
+    kept = [g for g in kept if len(g)]
+    if not kept:
+        raise ValueError("no block has a measured plot")
+    return kept
+
+
 def new_plot(groups, alpha: float = 0.1) -> Interval:
     """Interval for one plot in a new block, from several plots per block.
 
     `groups` is a list of arrays, one per block, for the same treatment. Every block gets
     the same total weight 1/(K + 1), shared by its plots (hierarchical conformal
     prediction, Lee, Barber and Willett). Two one-sided bounds at alpha/2 are combined.
-    Needs K >= 2/alpha - 1 blocks for a finite interval.
+    Needs K >= 2/alpha - 1 blocks for a finite interval. Missing plots (NaN) are left out.
     """
-    values = np.concatenate([np.asarray(g, float) for g in groups])
+    groups = _measured(groups)
+    values = np.concatenate(groups)
     weights = np.concatenate([np.full(len(g), 1 / len(g)) for g in groups])
     high = conformal_quantile(values, alpha / 2, weights)
     low = -conformal_quantile(-values, alpha / 2, weights)
@@ -87,7 +97,7 @@ def new_plot(groups, alpha: float = 0.1) -> Interval:
 
 def pooled_plots(groups, alpha: float = 0.1) -> Interval:
     """The tempting mistake: treat all plots of all blocks as exchangeable."""
-    values = np.concatenate([np.asarray(g, float) for g in groups])
+    values = np.concatenate(_measured(groups))
     return Interval(
         -conformal_quantile(-values, alpha / 2), conformal_quantile(values, alpha / 2), float("nan")
     )
